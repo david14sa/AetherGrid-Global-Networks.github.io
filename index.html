@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AetherGrid Global Networks | Enterprise Network Engineering</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-card: #131c31;
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(11, 17, 32, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.75rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 9rem 1.5rem 6rem;
+      text-align: center;
+      background: radial-gradient(circle at top center, #172554 0%, var(--bg-dark) 70%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.9rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--primary);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      max-width: 850px;
+      margin: 0 auto 1.25rem;
+      line-height: 1.15;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 2.25rem;
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      background: var(--bg-card);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    /* Grid Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Case Study Highlight */
+    .project-box {
+      background: linear-gradient(135deg, #131c31 0%, #1e1b4b 100%);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-item {
+      background: rgba(11, 17, 32, 0.6);
+      padding: 1.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Standards Strip */
+    .standards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .std-tag {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-family: monospace;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo">⚡ <span>AetherGrid</span> Global Networks</div>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyecto">Caso Práctico</a>
+        <a href="#normativa">Normativa</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="badge">GLOBAL INFRASTRUCTURE & NETWORK ARCHITECTURE</div>
+    <h1>Ingeniería, Despliegue y Certificación de <span>Redes de Alto Rendimiento</span></h1>
+    <p>Diseñamos sistemas de cableado estructurado, arquitecturas LAN/WAN y auditorías de conectividad bajo estándares internacionales ANSI/TIA e ISO/IEC.</p>
+    <div class="btn-group">
+      <a href="#proyecto" class="btn btn-primary">Ver Proyecto IES Zaidín Vergeles</a>
+      <a href="#servicios" class="btn btn-outline">Nuestras Soluciones</a>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <div class="section-title">
+      <h2>Divisiones de Ingeniería</h2>
+      <p>Soluciones integrales llave en mano desde el estudio de viabilidad hasta la certificación final</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">📐</div>
+        <h3>Planificación y Estudio</h3>
+        <p>Levantamiento de planos técnicos a escala 2D/3D, cálculo de ocupación de canalizaciones (&le;60%) y dimensionamiento de electrónica de red.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔌</div>
+        <h3>Montaje y Cableado Estructurado</h3>
+        <p>Despliegue de cableado U/UTP Cat 6/6A libre de halógenos (LSZH), montaje de racks 19", paneles de parcheo y tomas de usuario.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Certificación y Auditoría</h3>
+        <p>Etiquetado normativo TIA-606 y certificación de enlaces permanentes mediante analizadores Fluke Networks DTX-1800.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyecto">
+    <div class="project-box">
+      <div>
+        <span class="badge">PROYECTO DESTACADO • 2026</span>
+        <h2 style="font-size: 1.8rem; margin-bottom: 1rem;">Despliegue SCE Aula Informática — IES Zaidín Vergeles</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+          Diseño e instalación integral de infraestructura de red Gigabit/10G para 30 puestos de trabajo, incluyendo canalización perimetral, armario mural Rack 19" 6U, electrónica gestionable y certificación completa.
+        </p>
+        <p style="font-size: 0.9rem; color: var(--primary);">✓ Entrega validada bajo normativa ANSI/TIA-568 y TIA-606</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <strong>30 Puestos</strong>
+          <span>Tomas RJ45 Cat 6/6A</span>
+        </div>
+        <div class="stat-item">
+          <strong>32 Horas</strong>
+          <span>Ejecución (2 Técnicos)</span>
+        </div>
+        <div class="stat-item">
+          <strong>100% CU</strong>
+          <span>Cableado LSZH Dca</span>
+        </div>
+        <div class="stat-item">
+          <strong>Fluke DTX</strong>
+          <span>Enlaces Certificados</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="normativa">
+    <div class="section-title">
+      <h2>Estándares y Cumplimiento Técnico</h2>
+      <p>Todos nuestros despliegues cumplen estrictamente con la normativa internacional vigente</p>
+    </div>
+    <div class="standards">
+      <div class="std-tag">ANSI/TIA-568 (Cableado Estructurado)</div>
+      <div class="std-tag">ANSI/TIA-569 (Canalizaciones)</div>
+      <div class="std-tag">ANSI/TIA-606 (Administración y Etiquetado)</div>
+      <div class="std-tag">ISO/IEC 11801</div>
+      <div class="std-tag">UNE-EN 50173</div>
+    </div>
+  </section>
+
+  <footer id="contacto">
+    <p><strong>AetherGrid Global Networks</strong> — Division of Enterprise Network Engineering</p>
+    <p style="margin-top: 0.4rem;">Granada • Madrid • London • Frankfurt | engineering@aethergrid-networks.example</p>
+  </footer>
+
+</body>
+</html>
